@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nandani's Special Promises 🐿️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --pink: #ff4d6d; --bg: #fff0f3; }
+        body { margin: 0; background: var(--bg); font-family: 'Poppins', sans-serif; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        
+        .card { width: 85%; max-width: 380px; background: white; border-radius: 40px; padding: 25px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.1); border: 6px solid white; position: relative; z-index: 10; min-height: 500px; display: flex; flex-direction: column; justify-content: space-between; }
+        
+        .step { display: none; animation: fadeInRight 0.5s ease; }
+        .active { display: block; }
+
+        /* Sticker Style Photo */
+        .sticker-photo { width: 110px; height: 110px; border-radius: 50%; border: 4px solid var(--pink); object-fit: cover; margin: 0 auto 15px; box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4); display: block; animation: float 3s ease-in-out infinite; }
+
+        .mm-gif { width: 140px; border-radius: 20px; margin-bottom: 15px; }
+        h2 { color: var(--pink); font-size: 24px; margin: 10px 0; font-weight: bold; }
+        p { color: #444; font-size: 17px; line-height: 1.6; font-weight: 500; }
+
+        .next-btn { background: var(--pink); color: white; border: none; padding: 15px; border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3); transition: 0.3s; margin-top: 10px; }
+        .next-btn:active { transform: scale(0.95); }
+
+        .progress-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
+        .dot { width: 8px; height: 8px; background: #eee; border-radius: 50%; }
+        .dot.active { background: var(--pink); width: 18px; border-radius: 10px; }
+
+        @keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://docs.google.com/uc?export=download&id=1lVKoy0aYmB4_lRpluk_dEaOBCCzwOquS" type="audio/mp3">
+    </audio>
+
+    <div class="card">
+        <img src="https://docs.google.com/uc?export=view&id=1hpR8t-QQYW_RIsC9dcT9CVCmo4OeGmp3" class="sticker-photo" alt="Sticker">
+
+        <div class="step active" id="s1">
+            <img src="https://media.tenor.com/7S8Y1H3p_pAAAAAi/milk-and-mocha-bear-couple.gif" class="mm-gif">
+            <h2>Hii Nandani 🐿️</h2>
+            <p>Aaj Promise Day hai! <br> Maine tere liye 5 khaas waade likhe hain. <br>Ek-ek karke padhna!</p>
+            <button class="next-btn" onclick="startMusic(2)">Promises Dekho ➔</button>
+        </div>
+
+        <div class="step" id="s2">
+            <img src="https://media.tenor.com/M6LgA4_fVbcAAAAi/milk-and-mocha-hug.gif" class="mm-gif">
+            <h2>Promise #1 ❤️</h2>
+            <p>"Main hamesha tera saath dunga, chaahe tu galat ho ya sahi. Tera bhai humesha tere piche khada hai!"</p>
+            <button class="next-btn" onclick="go(3)">Agla Waada ➔</button>
+        </div>
+
+        <div class="step" id="s3">
+            <img src="https://media.tenor.com/vH_p8N8h-mAAAAAi/milk-and-mocha-dance.gif" class="mm-gif">
+            <h2>Promise #2 😜</h2>
+            <p>"Tujhe irritate aur pareshan karna mera birthright hai, aur main ise puri shiddat se nibhaunga!"</p>
+            <button class="next-btn" onclick="go(4)">Next Promise ➔</button>
+        </div>
+
+        <div class="step" id="s4">
+            <img src="https://media.tenor.com/O6S-v_f_D84AAAAi/milk-and-mocha.gif" class="mm-gif">
+            <h2>Promise #3 ✨</h2>
+            <p>"Jab bhi tu thoda low feel karegi, main hamesha tujhe hasane ke liye joker banne ko taiyar rahunga."</p>
+            <button class="next-btn" onclick="go(5)">Keep Going ➔</button>
+        </div>
+
+        <div class="step" id="s5">
+            <img src="https://media.tenor.com/T0_M2-uO6UAAAAAi/milk-and-mocha.gif" class="mm-gif">
+            <h2>Promise #4 🌸</h2>
+            <p>"Hamesha tujhe khush rakhunga, chahe mujhe kitni bhi nautanki karni pade!"</p>
+            <button class="next-btn" onclick="go(6)">Last One... ➔</button>
+        </div>
+
+        <div class="step" id="s6">
+            <img src="https://media.tenor.com/v1.Y2lkPTc5MGI3NjExOHR6bmRiaHdyZzR6bmRiaHdyZzR6bmRiaHdyZzR6bmRiaHdyZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ICOgUNoMPvG24/giphy.gif" class="mm-gif">
+            <h2>Mera Haqq ❤️</h2>
+            <p><b>"Shikayat unhi se hoti hai jinpe Haqq hota hai, isliye meri shikayatein hamesha sunni padengi!"</b></p>
+            <button class="next-btn" onclick="finish()">Accept Promises 🤝</button>
+        </div>
+
+        <div class="step" id="s7">
+            <img src="https://media.tenor.com/H6I6f_m1v78AAAAAi/milk-and-mocha.gif" class="mm-gif" style="width:180px">
+            <h2>Happy Promise Day! 🐿️</h2>
+            <p>Tu sabse best sister hai! <br> (Ab party nikaalo jaldi se! 🍫🍕)</p>
+            <button class="next-btn" onclick="location.reload()" style="background:#444">Phir se dekho ↺</button>
+        </div>
+
+        <div class="progress-dots" id="dots"></div>
+    </div>
+
+    <script>
+        let current = 1;
+        let total = 7;
+
+        function startMusic(n) {
+            document.getElementById('bgMusic').play().catch(e => console.log("Music click ke baad chalega"));
+            go(n);
+        }
+
+        function go(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+            current = n;
+            updateDots();
+        }
+
+        function finish() {
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+            go(7);
+        }
+
+        function updateDots() {
+            let html = "";
+            for(let i=1; i<=total; i++) {
+                html += `<div class="dot ${i==current?'active':''}"></div>`;
+            }
+            document.getElementById('dots').innerHTML = html;
+        }
+        updateDots();
+    </script>
+</body>
+</html>
+
